@@ -5,3 +5,4 @@ node_modules
 dist
 .vercel
 "@ | Out-File -Encoding utf8 .gitignore
+.env*
