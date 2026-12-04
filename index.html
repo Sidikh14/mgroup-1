@@ -277,10 +277,42 @@ nav ul{text-transform:none;letter-spacing:0;font-size:.95rem;font-weight:500;gap
 .stp{padding-top:0}.stp>i{display:none}.sim{position:relative;aspect-ratio:4/3;border-radius:22px;overflow:hidden;background:linear-gradient(135deg,#e8efff,#fff1c9);margin-bottom:18px}.sim img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .sim b{position:absolute;left:12px;top:12px;width:42px;height:42px;border-radius:50%;background:#fff;display:grid;place-items:center;color:#f2b705;font-weight:800;box-shadow:0 4px 14px rgba(0,0,0,.12)}
 @media(max-width:900px){.hz{grid-template-columns:1fr;padding-top:110px}.hph{aspect-ratio:4/3}.hch.q1{left:2%}.hch.q2{right:2%}}
+
+/* ===== FOND BEIGE + MOTIFS ANIMÉS (légers) ===== */
+:root{--bg:#f4ecdf;--line:rgba(60,40,10,.12)}
+body{background:#f4ecdf}nav{background:rgba(244,236,223,.88)}nav.sc2{background:#f4ecdf}
+.bgfx{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:linear-gradient(180deg,#f8f2e8,#f0e5d3)}
+.bgfx i{position:absolute;border-radius:50%;will-change:transform}
+.bgfx .o1{width:62vmax;height:62vmax;left:-18vmax;top:-16vmax;background:radial-gradient(circle,rgba(242,183,5,.30),transparent 62%);animation:dr1 28s ease-in-out infinite alternate}
+.bgfx .o2{width:56vmax;height:56vmax;right:-20vmax;top:18vh;background:radial-gradient(circle,rgba(120,150,230,.10),transparent 64%);animation:dr2 34s ease-in-out infinite alternate}
+.bgfx .o3{width:50vmax;height:50vmax;left:22vw;bottom:-26vmax;background:radial-gradient(circle,rgba(226,152,112,.34),transparent 62%);animation:dr3 30s ease-in-out infinite alternate}
+@keyframes dr1{to{transform:translate3d(14vw,10vh,0) scale(1.12)}}@keyframes dr2{to{transform:translate3d(-12vw,14vh,0) scale(1.08)}}@keyframes dr3{to{transform:translate3d(10vw,-12vh,0) scale(1.15)}}
+.bgfx:after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(70,45,10,.13) 1px,transparent 1.5px);background-size:30px 30px;-webkit-mask-image:linear-gradient(180deg,#000,transparent 75%);mask-image:linear-gradient(180deg,#000,transparent 75%)}
+.sec{position:relative;overflow-x:clip}.sec:before{content:"";position:absolute;border-radius:50%;pointer-events:none;z-index:-1}
+#services:before{right:-9vw;top:4%;width:34vw;height:34vw;border:1.5px dashed rgba(242,183,5,.6);animation:spin 70s linear infinite}
+#methode:before{left:-8vw;top:10%;width:28vw;height:28vw;border:1.5px solid rgba(47,111,228,.22);animation:spin 90s linear infinite reverse}
+#devis:before{right:-6vw;bottom:6%;width:26vw;height:26vw;background:radial-gradient(circle,rgba(242,183,5,.24),transparent 68%)}
+#faq:before{left:-7vw;top:8%;width:24vw;height:24vw;border:1.5px dashed rgba(226,152,112,.55);animation:spin 80s linear infinite}
+#methode{background:linear-gradient(180deg,transparent,rgba(255,255,255,.5) 18%,rgba(255,255,255,.5) 82%,transparent)}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes tw2{50%{transform:scale(.6) rotate(45deg);opacity:.5}}
+.hz{position:relative}.hc,.hph{position:relative;z-index:1}.deco{position:absolute;inset:0;pointer-events:none;z-index:0}.dc{position:absolute}
+.d1{width:120px;left:46%;top:14%;animation:spin 40s linear infinite}.d2{width:30px;left:4%;bottom:10%;animation:spin 16s linear infinite}
+.d3{width:150px;right:2%;bottom:6%;animation:fz 6s ease-in-out infinite}.d4{width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#ffe07a,#f2b705);left:42%;bottom:18%;animation:fz 5s ease-in-out infinite reverse}
+.d5{width:38px;right:8%;top:6%;animation:tw2 3s ease-in-out infinite}
+@media(max-width:700px){.bgfx .o3,.d1,.d3{display:none}}
+
+/* ===== STYLE LINGE : bulles, vagues, formes ===== */
+.bgfx b{position:absolute;bottom:-90px;border-radius:50%;border:1.5px solid rgba(255,255,255,.95);background:radial-gradient(circle at 30% 28%,rgba(255,255,255,.95),rgba(255,255,255,.25) 36%,rgba(160,190,255,.2) 72%);box-shadow:inset 0 0 8px rgba(255,255,255,.7),0 0 0 1px rgba(120,150,230,.2);animation:bu var(--d) linear infinite}
+@keyframes bu{0%{transform:translate3d(0,0,0);opacity:0}8%{opacity:1}50%{transform:translate3d(var(--s),-62vh,0)}92%{opacity:1}100%{transform:translate3d(calc(var(--s)*-.5),-130vh,0);opacity:0}}
+.bgfx .wv3{position:absolute;left:0;bottom:0;width:200vw;height:200px;animation:wvm var(--d) linear infinite}@keyframes wvm{to{transform:translate3d(-50%,0,0)}}
+.bgfx .fs{position:absolute;fill:none;stroke:rgba(80,55,20,.28);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;animation:fl2 var(--d) ease-in-out infinite alternate}
+@keyframes fl2{from{transform:translate3d(0,0,0) rotate(var(--r0))}to{transform:translate3d(0,-22px,0) rotate(var(--r1))}}
+@media(max-width:700px){.bgfx b:nth-of-type(n+6){display:none}.bgfx .fs:nth-of-type(n+4){display:none}.bgfx .wv3{height:130px}}
 </style>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
+<div class="bgfx" aria-hidden="true"><i class="o1"></i><i class="o2"></i><i class="o3"></i><b style="left:44%;width:18px;height:18px;--d:18s;--s:40px;animation-delay:-20s"></b><b style="left:9%;width:34px;height:34px;--d:17s;--s:55px;animation-delay:-3s"></b><b style="left:49%;width:52px;height:52px;--d:25s;--s:-40px;animation-delay:-16s"></b><b style="left:30%;width:24px;height:24px;--d:16s;--s:-40px;animation-delay:-13s"></b><b style="left:56%;width:42px;height:42px;--d:17s;--s:-25px;animation-delay:-2s"></b><b style="left:73%;width:14px;height:14px;--d:22s;--s:-40px;animation-delay:-26s"></b><b style="left:75%;width:60px;height:60px;--d:17s;--s:-25px;animation-delay:-20s"></b><b style="left:83%;width:28px;height:28px;--d:25s;--s:-40px;animation-delay:-18s"></b><b style="left:77%;width:38px;height:38px;--d:22s;--s:-40px;animation-delay:-7s"></b><b style="left:8%;width:20px;height:20px;--d:24s;--s:-25px;animation-delay:-9s"></b><svg class="wv3" viewBox="0 0 2400 200" preserveAspectRatio="none" style="--d:40s"><path d="M0 120 q150 -60 300 0 t300 0 t300 0 t300 0 t300 0 t300 0 t300 0 t300 0 V200 H0z" fill="rgba(242,183,5,.10)"/><path d="M0 120 q150 -60 300 0 t300 0 t300 0 t300 0 t300 0 t300 0 t300 0 t300 0" fill="none" stroke="rgba(242,183,5,.55)" stroke-width="2"/></svg><svg class="wv3" viewBox="0 0 2400 200" preserveAspectRatio="none" style="--d:56s;animation-direction:reverse"><path d="M0 150 q150 -46 300 0 t300 0 t300 0 t300 0 t300 0 t300 0 t300 0 t300 0 V200 H0z" fill="rgba(226,152,112,.13)"/><path d="M0 150 q150 -46 300 0 t300 0 t300 0 t300 0 t300 0 t300 0 t300 0 t300 0" fill="none" stroke="rgba(226,152,112,.5)" stroke-width="2"/></svg><svg class="wv3" viewBox="0 0 2400 200" preserveAspectRatio="none" style="--d:74s"><path d="M0 100 q150 44 300 0 t300 0 t300 0 t300 0 t300 0 t300 0 t300 0 t300 0 V200 H0z" fill="rgba(120,150,230,.09)"/><path d="M0 100 q150 44 300 0 t300 0 t300 0 t300 0 t300 0 t300 0 t300 0 t300 0" fill="none" stroke="rgba(120,150,230,.4)" stroke-width="2"/></svg><svg class="fs" viewBox="0 0 24 24" style="left:1.5vw;top:80vh;width:70px;--d:11s;--r0:-10deg;--r1:9deg"><path d="M8 5L3 9l3 4 2-1.5V20h8v-8.5L18 13l3-4-5-4c-.6 1.6-2 2.4-4 2.4S8.6 6.6 8 5z"/></svg><svg class="fs" viewBox="0 0 24 24" style="right:5vw;top:20vh;width:66px;--d:13s;--r0:8deg;--r1:-8deg"><path d="M12 7a2 2 0 1 1 2 2c-1 .5-2 1-2 2v1M12 12L3 18a1.2 1.2 0 0 0 .7 2.2h16.6A1.2 1.2 0 0 0 21 18z"/></svg><svg class="fs" viewBox="0 0 24 24" style="left:11vw;top:17vh;width:44px;stroke:rgba(242,183,5,.7);--d:9s;--r0:-6deg;--r1:6deg"><path d="M12 3c3.5 4.2 6 7 6 10.2a6 6 0 0 1-12 0C6 10 8.5 7.2 12 3z"/></svg><svg class="fs" viewBox="0 0 24 24" style="right:9vw;top:72vh;width:66px;--d:12s;--r0:-5deg;--r1:7deg"><path d="M4 7h16v4H4zM5 11h14v4H5zM6 15h12v4H6z"/></svg><svg class="fs" viewBox="0 0 24 24" style="left:42vw;bottom:10vh;width:34px;stroke:rgba(226,152,112,.8);--d:10s;--r0:0deg;--r1:12deg"><path d="M12 3c3.5 4.2 6 7 6 10.2a6 6 0 0 1-12 0C6 10 8.5 7.2 12 3z"/></svg><svg class="fs" viewBox="0 0 24 24" style="right:3vw;top:50vh;width:34px;stroke:rgba(47,111,228,.4);--d:8s;--r0:0deg;--r1:45deg"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg></div>
 <svg width="0" height="0" style="position:absolute"><defs>
 <linearGradient id="gr" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="400" y2="0"><stop offset="0" stop-color="#4b86ff"/><stop offset=".55" stop-color="#9cc0ff"/><stop offset="1" stop-color="#ffc21a"/></linearGradient>
 <clipPath id="cw"><rect x="100" y="30" width="200" height="200" rx="14"/></clipPath>
@@ -303,7 +335,7 @@ nav ul{text-transform:none;letter-spacing:0;font-size:.95rem;font-weight:500;gap
 <div style="display:flex;align-items:center"><button id="tg" aria-label="Changer de thème"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button><a class="btn s mg" href="https://wa.me/221778806940">Nous écrire</a></div>
 </nav>
 
-<header class="hz" id="top">
+<header class="hz" id="top"><div class="deco" aria-hidden="true"><svg class="dc d1" viewBox="0 0 120 120"><circle cx="60" cy="60" r="56" fill="none" stroke="#f2b705" stroke-width="2.5" stroke-dasharray="2 9" stroke-linecap="round"/></svg><svg class="dc d2" viewBox="0 0 40 40"><path d="M20 4v32M4 20h32" stroke="#2f6fe4" stroke-width="3.5" stroke-linecap="round"/></svg><svg class="dc d3" viewBox="0 0 160 30"><path d="M3 15q13-18 26 0t26 0 26 0 26 0 26 0" fill="none" stroke="#e29870" stroke-width="3.5" stroke-linecap="round"/></svg><i class="dc d4"></i><svg class="dc d5" viewBox="0 0 24 24"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z" fill="#f2b705"/></svg></div>
 <div class="hc">
 <span class="eb">Dakar · Lessive · Repassage · Ménage</span>
 <h1><span class="ln"><i>Simple.</i></span><span class="ln"><i>Clair.</i></span><span class="ln"><i>Transparent.</i></span></h1>
