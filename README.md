@@ -22,3 +22,23 @@ Dans `index.html`, cherchez `var MEDIA=`.
 
 ## Crédits photos (licence Unsplash, usage libre)
 Annie Spratt (linge, repassage), sidath vimukthi (chambre).
+
+
+## Photos à ajouter dans `assets/`
+
+Format conseillé : JPG ou WebP, 1200 × 900 px, moins de 300 Ko. Tant qu'une photo manque, le site affiche un fond doux avec une icône : rien ne casse.
+
+| Fichier | Utilisation |
+|---|---|
+| `hero.jpg` | Grande photo du haut de page (format portrait ou carré) |
+| `lessive.jpg` | Carte Lessive |
+| `repassage.jpg` | Carte Repassage |
+| `menage.jpg` | Carte Ménage |
+| `airbnb.jpg` | Carte Airbnb / Locations |
+| `professionnels.jpg` | Carte Professionnels |
+| `etape-1.jpg` à `etape-4.jpg` | Les 4 étapes de la méthode |
+
+Les noms sont en minuscules, sans accent. Utilisez des photos dont vous détenez les droits (votre équipe, vos prestations).
+
+
+En attendant vos photos, le site utilise des photos libres de droits Unsplash (licence gratuite, usage commercial autorisé, sans attribution obligatoire). Dès que vous ajoutez un fichier du même nom dans `assets/`, il remplace automatiquement la photo Unsplash.

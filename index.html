@@ -250,6 +250,33 @@ nav.sc2{backdrop-filter:none;background:rgba(10,14,24,.94)}
 .hz:after{background:linear-gradient(180deg,rgba(10,14,24,.68),rgba(10,14,24,.5) 45%,rgba(10,14,24,.92))}
 .sv:hover{padding-left:4px}.sv .t{transition:transform .4s}.sv:hover .t{transform:translateX(14px)}
 #pg{width:100%!important;transform-origin:0 50%;transform:scaleX(0)}
+
+/* ===== THÈME CLAIR + CARTES PHOTO ===== */
+:root{--bg:#fff;--ink:#111;--mut:#5b5f66;--line:rgba(17,17,17,.1);--glass:#fff;--azur:#2f6fe4;--sun:#f2b705;--navy:#0d2a6b;--sh:rgba(17,17,17,.08);color-scheme:light}
+body{background:#fff;color:var(--ink)}.eb,.hc .eb{color:#a87400}
+.gl{background:#fff!important;border:1px solid var(--line);box-shadow:0 8px 30px rgba(17,17,17,.05)}
+nav{background:rgba(255,255,255,.92);border-bottom:1px solid var(--line);padding:14px 5vw}nav.sc2{background:#fff;box-shadow:0 6px 24px rgba(17,17,17,.06)}
+.logo{font:800 1.25rem "Plus Jakarta Sans",sans-serif;letter-spacing:-.02em;text-transform:none}
+nav ul{text-transform:none;letter-spacing:0;font-size:.95rem;font-weight:500;gap:30px;color:var(--ink)}
+.btn,nav .btn.s{background:#111;color:#fff;border-radius:999px;text-transform:none;letter-spacing:0;font-size:.95rem;font-weight:600;padding:15px 28px}nav .btn.s{padding:12px 22px;font-size:.92rem}.btn.g{background:#fff;color:#111;border:1px solid var(--line)}
+.hz{display:grid;grid-template-columns:1.05fr .95fr;gap:4vw;align-items:center;min-height:auto;max-width:1280px;margin:0 auto;padding:140px 5vw 80px;background:none;overflow:visible}.hz:after{display:none}
+.hc h1{font-size:clamp(2.6rem,6.2vw,5.6rem);text-transform:none;line-height:1;letter-spacing:-.045em;font-weight:800}.ln.l2,.ln.l3{padding-left:0}
+.hp{margin:22px 0 28px;color:var(--mut);max-width:480px}.cta{display:flex;gap:14px;flex-wrap:wrap}
+.hph{position:relative;aspect-ratio:1/1.08;border-radius:30px;overflow:hidden;background:linear-gradient(135deg,#e8efff,#fff1c9);box-shadow:0 30px 70px rgba(17,17,17,.12)}
+.hph img,.hph video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.hph video{display:none}.hph .lgf{position:absolute;inset:0;margin:auto;width:40%;height:40%;opacity:.25}
+.hch{position:absolute;background:#fff;border-radius:999px;padding:11px 18px;box-shadow:0 12px 32px rgba(17,17,17,.16);font-size:.84rem;font-weight:500;animation:fz 5s ease-in-out infinite}.hch b{font-weight:800}.hch.q1{left:5%;bottom:8%}.hch.q2{right:5%;top:8%;animation-delay:-2.4s}@keyframes fz{50%{transform:translateY(-9px)}}
+.hd{text-align:center}.hd .eb:before{display:none}.hd p{margin-inline:auto}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:24px;max-width:1180px;margin:0 auto 70px}
+.pcard{display:block;background:#fff;border:1px solid var(--line);border-radius:26px;padding:20px 20px 24px;transition:transform .35s,box-shadow .35s}.pcard:hover{transform:translateY(-6px);box-shadow:0 22px 50px rgba(17,17,17,.1)}
+.pim{position:relative;aspect-ratio:4/3;border-radius:20px;overflow:hidden;background:linear-gradient(135deg,#e8efff,#fff1c9);display:grid;place-items:center}.pim svg{width:72px;height:72px;fill:none;stroke:#2f6fe4;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.pim img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s}.pcard:hover .pim img{transform:scale(1.05)}
+.ptl{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:20px 0 10px}.ptl h3{font-size:1.25rem;letter-spacing:-.02em}.pcp{border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:.78rem;white-space:nowrap}.pcp b{font-weight:800}
+.pcard p{color:var(--mut);font-size:.95rem;margin-bottom:18px}.pm{font-weight:600;font-size:.92rem}
+.sub{text-align:center;font-weight:800;font-size:1.5rem;letter-spacing:-.03em;margin:0 auto 30px}
+.show{grid-template-columns:1fr;max-width:820px}.vis{display:none!important}
+.stp{padding-top:0}.stp>i{display:none}.sim{position:relative;aspect-ratio:4/3;border-radius:22px;overflow:hidden;background:linear-gradient(135deg,#e8efff,#fff1c9);margin-bottom:18px}.sim img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sim b{position:absolute;left:12px;top:12px;width:42px;height:42px;border-radius:50%;background:#fff;display:grid;place-items:center;color:#f2b705;font-weight:800;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+@media(max-width:900px){.hz{grid-template-columns:1fr;padding-top:110px}.hph{aspect-ratio:4/3}.hch.q1{left:2%}.hch.q2{right:2%}}
 </style>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -277,15 +304,14 @@ nav.sc2{backdrop-filter:none;background:rgba(10,14,24,.94)}
 </nav>
 
 <header class="hz" id="top">
-<div class="hbg"><img id="hi" alt="Linge propre et plié" fetchpriority="high"><video id="hv" muted loop playsinline></video></div>
-<canvas id="silk"></canvas>
-<div class="hbrand" aria-hidden="true">M GROUP</div>
 <div class="hc">
 <span class="eb">Dakar · Lessive · Repassage · Ménage</span>
-<h1><span class="ln"><i>Simple.</i></span><span class="ln l2"><i><em>C</em>lair.</i></span><span class="ln l3"><i>Transparent.</i></span></h1>
+<h1><span class="ln"><i>Simple.</i></span><span class="ln"><i>Clair.</i></span><span class="ln"><i>Transparent.</i></span></h1>
 <p class="hp">Lessive, repassage, ménage, locations Airbnb et prestations pour professionnels. Un service fiable, des tarifs affichés, aucune mauvaise surprise.</p>
-<a class="lk mg" href="#devis">Calculer mon tarif <span>→</span></a>
+<div class="cta"><a class="btn mg" href="#devis">Calculer mon tarif →</a><a class="btn g mg" href="#services">Voir les prestations</a></div>
 </div>
+<div class="hph"><svg class="lgf" viewBox="0 0 64 56"><use href="#i-logo"/></svg><img id="hi" alt="M Group, le confort à disposition"><video id="hv" muted loop playsinline></video>
+<div class="hch q1">Lessive dès <b>13 000 F</b></div><div class="hch q2">Repassage dès <b>12 000 F</b></div></div>
 </header>
 
 <div class="mq"><div><span>Lessive</span><b>✦</b><span>Repassage</span><b>✦</b><span>Ménage</span><b>✦</b><span>Airbnb</span><b>✦</b><span>Professionnels</span><b>✦</b><span>Lessive</span><b>✦</b><span>Repassage</span><b>✦</b><span>Ménage</span><b>✦</b><span>Airbnb</span><b>✦</b><span>Professionnels</span><b>✦</b></div></div>
@@ -294,6 +320,8 @@ nav.sc2{backdrop-filter:none;background:rgba(10,14,24,.94)}
 
 <section class="sec" id="services">
 <div class="hd rv"><span class="eb">Nos services &amp; tarifs</span><h2>Cinq expertises,<br>des prix qui se lisent.</h2><p>Sélectionnez une prestation : tarifs, suppléments et conditions s’affichent en direct.</p></div>
+<div class="pgrid"><a class="pcard rv" href="#tarifs" onclick="go(0)"><div class="pim"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wash"/></svg><img loading="lazy" src="assets/lessive.jpg" data-f="https://images.unsplash.com/photo-1635274605638-d44babc08a4f?auto=format&fit=crop&q=75&w=1000" alt="Lessive" onerror="var f=this.dataset.f;if(f&&!this._t){this._t=1;this.src=f}else this.remove()"></div><div class="ptl"><h3>Lessive</h3><span class="pcp">dès <b>13 000 F</b></span></div><p>Linge lavé, séché et plié, prêt à ranger.</p><span class="pm">En savoir plus →</span></a><a class="pcard rv" href="#tarifs" onclick="go(1)"><div class="pim"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-iron"/></svg><img loading="lazy" src="assets/repassage.jpg" data-f="https://images.unsplash.com/photo-1489274495757-95c7c837b101?auto=format&fit=crop&q=75&w=1000" alt="Repassage" onerror="var f=this.dataset.f;if(f&&!this._t){this._t=1;this.src=f}else this.remove()"></div><div class="ptl"><h3>Repassage</h3><span class="pcp">dès <b>12 000 F</b></span></div><p>Vos articles déjà propres, parfaitement repassés.</p><span class="pm">En savoir plus →</span></a><a class="pcard rv" href="#tarifs" onclick="go(2)"><div class="pim"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-spray"/></svg><img loading="lazy" src="assets/menage.jpg" data-f="https://images.unsplash.com/photo-1758273238415-01ec03d9ef27?auto=format&fit=crop&q=75&w=1000" alt="Ménage" onerror="var f=this.dataset.f;if(f&&!this._t){this._t=1;this.src=f}else this.remove()"></div><div class="ptl"><h3>Ménage</h3><span class="pcp">dès <b>12 000 F</b></span></div><p>Un intérieur net, à l’heure qui vous arrange.</p><span class="pm">En savoir plus →</span></a><a class="pcard rv" href="#tarifs" onclick="go(3)"><div class="pim"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-home"/></svg><img loading="lazy" src="assets/airbnb.jpg" data-f="https://images.unsplash.com/photo-1750271334785-4f6008035021?auto=format&fit=crop&q=75&w=1000" alt="Airbnb / Locations" onerror="var f=this.dataset.f;if(f&&!this._t){this._t=1;this.src=f}else this.remove()"></div><div class="ptl"><h3>Airbnb / Locations</h3><span class="pcp">dès <b>10 000 F</b></span></div><p>Ménage et linge entre deux séjours, prêts pour l’arrivée.</p><span class="pm">En savoir plus →</span></a><a class="pcard rv" href="#tarifs" onclick="go(4)"><div class="pim"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-case"/></svg><img loading="lazy" src="assets/professionnels.jpg" data-f="https://images.unsplash.com/photo-1781637590564-01c65dbf2039?auto=format&fit=crop&q=75&w=1000" alt="Professionnels" onerror="var f=this.dataset.f;if(f&&!this._t){this._t=1;this.src=f}else this.remove()"></div><div class="ptl"><h3>Professionnels</h3><span class="pcp">dès <b>15 000 F</b></span></div><p>Prestations régulières pour bureaux et entreprises.</p><span class="pm">En savoir plus →</span></a></div>
+<p class="sub rv" id="tarifs">Tarifs détaillés</p>
 <div class="show rv"><div id="list"></div>
 <div class="vis gl"><img class="ph" id="ph" alt="" loading="lazy"><em id="vn">01</em><div class="pc gl" id="pc"></div>
 <svg viewBox="0 0 400 300">
@@ -308,7 +336,7 @@ nav.sc2{backdrop-filter:none;background:rgba(10,14,24,.94)}
 
 <section class="sec" id="methode">
 <div class="hd rv"><span class="eb">Méthode</span><h2>Simple comme<br>un message.</h2></div>
-<div class="steps rv"><div class="stp"><i>01</i><h3>Contactez-nous</h3><p>Un message WhatsApp suffit.</p></div><div class="stp"><i>02</i><h3>Choisissez</h3><p>Prestation, volume et options : le tarif est clair.</p></div><div class="stp"><i>03</i><h3>On s’en occupe</h3><p>Selon votre timing, avec une option urgence.</p></div><div class="stp"><i>04</i><h3>Confort garanti</h3><p>Vous profitez, nous gérons le reste.</p></div></div>
+<div class="steps rv"><div class="stp"><div class="sim"><img loading="lazy" src="assets/etape-1.jpg" data-f="https://images.unsplash.com/photo-1783946179635-67dd1c9d765a?auto=format&fit=crop&q=75&w=900" alt="" onerror="var f=this.dataset.f;if(f&&!this._t){this._t=1;this.src=f}else this.remove()"><b>01</b></div><i>01</i><h3>Contactez-nous</h3><p>Un message WhatsApp suffit.</p></div><div class="stp"><div class="sim"><img loading="lazy" src="assets/etape-2.jpg" data-f="https://images.unsplash.com/photo-1567113463300-102a7eb3cb26?auto=format&fit=crop&q=75&w=900" alt="" onerror="var f=this.dataset.f;if(f&&!this._t){this._t=1;this.src=f}else this.remove()"><b>02</b></div><i>02</i><h3>Choisissez</h3><p>Prestation, volume et options : le tarif est clair.</p></div><div class="stp"><div class="sim"><img loading="lazy" src="assets/etape-3.jpg" data-f="https://images.unsplash.com/photo-1761403460807-a89b7de9b4d3?auto=format&fit=crop&q=75&w=900" alt="" onerror="var f=this.dataset.f;if(f&&!this._t){this._t=1;this.src=f}else this.remove()"><b>03</b></div><i>03</i><h3>On s’en occupe</h3><p>Selon votre timing, avec une option urgence.</p></div><div class="stp"><div class="sim"><img loading="lazy" src="assets/etape-4.jpg" data-f="https://images.unsplash.com/photo-1582735689369-4fe89db7114c?auto=format&fit=crop&q=75&w=900" alt="" onerror="var f=this.dataset.f;if(f&&!this._t){this._t=1;this.src=f}else this.remove()"><b>04</b></div><i>04</i><h3>Confort garanti</h3><p>Vous profitez, nous gérons le reste.</p></div></div>
 </section>
 
 <section class="sec" id="devis">
@@ -328,7 +356,7 @@ nav.sc2{backdrop-filter:none;background:rgba(10,14,24,.94)}
 <form class="gl" onsubmit="return false"><input id="nm" placeholder="Votre nom"><select id="sv"><option>Lessive</option><option>Repassage</option><option>Lessive + Repassage</option><option>Ménage</option><option>Airbnb / Locations</option><option>Professionnels</option></select><textarea id="ms" rows="4" placeholder="Votre message"></textarea><button class="btn mg" id="send" style="width:100%;justify-content:center">Envoyer via WhatsApp</button></form></div>
 </section>
 
-<footer><div class="big">M GROUP</div><div class="fr"><span><b>Votre timing, notre service.</b></span><span>Le confort à disposition · Dakar, Sénégal</span><span>© 2026 M Group · Photos : Annie Spratt, sidath vimukthi / Unsplash</span></div></footer>
+<footer><div class="big">M GROUP</div><div class="fr"><span><b>Votre timing, notre service.</b></span><span>Le confort à disposition · Dakar, Sénégal</span><span>© 2026 M Group · Photos : Unsplash</span></div></footer>
 <div class="mb"><a class="btn g" href="tel:+221778806940">Appeler</a><a class="btn" href="https://wa.me/221778806940">WhatsApp</a></div>
 <a class="wa" href="https://wa.me/221778806940" aria-label="WhatsApp"><svg class="ic"><use href="#i-chat"/></svg></a>
 
@@ -357,7 +385,7 @@ go(0);
 function photo(i){var v=$('.vis'),p=$('#ph'),u=MEDIA.svc[i];$('#pc').innerHTML='<small>dès</small><b>'+S[i].f+' F</b>';if(!u||p._bad){v.classList.remove('has');return}
  p.onerror=function(){p._bad=1;v.classList.remove('has')};p.onload=function(){v.classList.add('has')};if(p.getAttribute('src')!==u){p.src=u}else{v.classList.add('has')}}
 photo(cur);
-var hi=$('#hi');hi.onerror=function(){hi.style.display='none'};hi.src=MEDIA.hero;
+var hi=$('#hi');var HF=MEDIA.hero;hi.onerror=function(){if(!hi._f){hi._f=1;hi.src=HF}else hi.style.display='none'};hi.src='assets/hero.jpg';
 if(MEDIA.video){var hv=$('#hv');hv.src=MEDIA.video;hv.style.display='block';hv.play()}
 var man=$('.man');man.innerHTML=man.textContent.split(' ').map(function(w){return'<span class="wd">'+w+'</span>'}).join(' ');
 var wds=$$('.wd');var lk=0,mt=0;function ms(){mt=0;var r=man.getBoundingClientRect();if(r.bottom<-100||r.top>innerHeight+100)return;var p=Math.min(1,Math.max(0,(innerHeight*.85-r.top)/(r.height+innerHeight*.3))),k=Math.ceil(p*wds.length);for(;lk<k;lk++)wds[lk].classList.add('lit');for(;lk>k;)wds[--lk].classList.remove('lit')}addEventListener('scroll',function(){if(!mt)mt=requestAnimationFrame(ms)},{passive:true});ms();
@@ -406,7 +434,7 @@ L.forEach(function(o){var r=o.e.parentElement.getBoundingClientRect();if(r.botto
 if(bd)bd.style.rotate=(scrollY*.18)+'deg';
 var r=V.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){var u=((mx+.5)*innerWidth-(r.left+r.width/2))/r.width,v=((my+.5)*innerHeight-(r.top+r.height/2))/r.height;V.style.setProperty('--ux',Math.max(-.8,Math.min(.8,u)).toFixed(3));V.style.setProperty('--uy',Math.max(-.8,Math.min(.8,v)).toFixed(3))}})()})();
 (function(){var n=$('nav'),b=$('.hbg'),c=$('.hc'),r=$('.hbrand'),RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
-var tk=0;function fr(){tk=0;var y=scrollY;n.classList.toggle('sc2',y>60);if(RM||y>innerHeight*1.3)return;b.style.transform='translate3d(0,'+(y*.28)+'px,0)';c.style.transform='translate3d(0,'+(-y*.12)+'px,0)';c.style.opacity=Math.max(0,1-y/(innerHeight*.9));r.style.transform='translate3d('+(-y*.18)+'px,0,0)'}
+var tk=0;function fr(){tk=0;n.classList.toggle('sc2',scrollY>20)}
 addEventListener('scroll',function(){if(!tk)tk=requestAnimationFrame(fr)},{passive:true});fr()})();
 </script>
 </body>
