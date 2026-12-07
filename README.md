@@ -15,3 +15,9 @@ Pour compter les visites : activez Web Analytics dans Vercel (onglet Analytics),
 
 ## Visite 3D
 La section « visite 3D » (`id="t3"`) est un moteur WebGL maison, sans bibliothèque : le code est dans le bloc `<script id="gl3d">` à la fin de `index.html`. Les décors (machine à laver, repassage, ménage, maison, immeuble) sont construits avec des formes simples. La qualité s'ajuste toute seule sur les appareils lents ; si WebGL est absent ou si l'utilisateur a réduit les animations, la page affiche les 5 prestations sous forme de cartes classiques.
+
+## Image de partage (WhatsApp, Facebook…)
+`assets/og.jpg` (1200 × 630) est prête, générée à partir de la scène 3D. Pour l'utiliser, remplacez dans `index.html` l'adresse de la balise `og:image` par `https://VOTRE-DOMAINE/assets/og.jpg` (l'adresse doit être complète, avec votre vrai nom de domaine).
+
+## Interactions 3D
+Survolez la machine à laver (ou touchez-la sur mobile) : elle s'éclaire, et un clic lance la visite. Pendant la visite, un clic sur l'objet passe à la prestation suivante. Le rendu reste sous 40 appels de dessin et se met en pause hors de la visite.
