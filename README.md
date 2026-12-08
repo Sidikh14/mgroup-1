@@ -21,3 +21,6 @@ La section « visite 3D » (`id="t3"`) est un moteur WebGL maison, sans biblioth
 
 ## Interactions 3D
 Survolez la machine à laver (ou touchez-la sur mobile) : elle s'éclaire, et un clic lance la visite. Pendant la visite, un clic sur l'objet passe à la prestation suivante. Le rendu reste sous 40 appels de dessin et se met en pause hors de la visite.
+
+## Style inspiré de « Snapa »
+Titres terminés par un tiret bas clignotant, liste numérotée des prestations dans la visite 3D (cliquable), très grands chiffres (urgence, pack, tarifs affichés), maquette de téléphone dont la conversation WhatsApp avance au défilement (section Méthode), et grand appel final. Les textes de la conversation sont une illustration : modifiez-les dans les `<div class="msg">` de la section `#methode`.
