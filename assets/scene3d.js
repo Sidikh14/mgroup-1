@@ -87,7 +87,7 @@ if (!canvas || !stage || reducedMotion || !services.length) {
     const photoPlanes = [];
     const panels = Array.from(document.querySelectorAll('.t3c'));
     const navItems = navHost ? Array.from(navHost.children) : [];
-    const isMobile = matchMedia('(max-width:760px)').matches;
+    let isMobile = matchMedia('(max-width:760px)').matches;
     let targetProgress = 0;
     let progress = 0;
     let frameId = 0;
@@ -95,19 +95,22 @@ if (!canvas || !stage || reducedMotion || !services.length) {
     let loadFailures = 0;
 
     photos.forEach((photo, index) => {
+      const frameMaterial = new THREE.MeshBasicMaterial({ color: 0xd6ff3f, transparent: true, opacity: 0 });
       const backingMaterial = new THREE.MeshBasicMaterial({ color: 0x0d110e, transparent: true, opacity: 0 });
       const imageMaterial = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, toneMapped: false });
-      const backing = new THREE.Mesh(new THREE.PlaneGeometry(isMobile ? 4.95 : 8.5, isMobile ? 3.54 : 6.05), backingMaterial);
+      const frame = new THREE.Mesh(new THREE.PlaneGeometry(isMobile ? 4.98 : 8.62, isMobile ? 3.57 : 6.12), frameMaterial);
+      const backing = new THREE.Mesh(new THREE.PlaneGeometry(isMobile ? 4.88 : 8.52, isMobile ? 3.47 : 6.02), backingMaterial);
       const picture = new THREE.Mesh(new THREE.PlaneGeometry(isMobile ? 4.76 : 8.22, isMobile ? 3.4 : 5.86), imageMaterial);
       const imageGroup = new THREE.Group();
       const direction = index % 2 ? -1 : 1;
       imageGroup.position.set(index * 9.2 + (isMobile ? 0 : direction * 2.45), isMobile ? 2.25 : 0.12, -0.3);
       imageGroup.rotation.y = isMobile ? 0 : direction * -0.055;
       imageGroup.rotation.z = direction * -0.012;
+      frame.position.z = -0.06;
       backing.position.z = -0.025;
-      imageGroup.add(backing, picture);
+      imageGroup.add(frame, backing, picture);
       scene.add(imageGroup);
-      photoPlanes.push({ group: imageGroup, picture, imageMaterial, backingMaterial });
+      photoPlanes.push({ group: imageGroup, picture, imageMaterial, backingMaterial, frameMaterial });
 
       loader.load(photo.src, (texture) => {
         texture.colorSpace = THREE.SRGBColorSpace;
@@ -125,6 +128,7 @@ if (!canvas || !stage || reducedMotion || !services.length) {
     function measure() {
       const width = Math.max(1, stage.clientWidth);
       const height = Math.max(1, stage.clientHeight);
+      isMobile = width < 760;
       renderer.setSize(width, height, false);
       camera.aspect = width / height;
       camera.fov = width < 760 ? 52 : 36;
@@ -134,7 +138,8 @@ if (!canvas || !stage || reducedMotion || !services.length) {
     function updateProgress() {
       const rect = story.getBoundingClientRect();
       const distance = Math.max(1, story.offsetHeight - window.innerHeight);
-      targetProgress = clamp(-rect.top / distance, 0, 1);
+      const nextProgress = -rect.top / distance;
+      targetProgress = Number.isFinite(nextProgress) ? clamp(nextProgress, 0, 1) : 0;
     }
 
     function animate(now) {
@@ -143,11 +148,12 @@ if (!canvas || !stage || reducedMotion || !services.length) {
       const stageRect = stage.getBoundingClientRect();
       if (stageRect.bottom < 0 || stageRect.top > window.innerHeight) return;
 
-      const delta = Math.min(0.05, (now - previousTime) / 1000);
+      const delta = Math.min(0.05, Math.max(0, (now - previousTime) / 1000));
       previousTime = now;
       progress = THREE.MathUtils.damp(progress, targetProgress, 7.5, delta);
-      const track = progress * (photos.length - 1);
-      const activeIndex = Math.min(photos.length - 1, Math.round(track));
+      if (!Number.isFinite(progress)) progress = targetProgress;
+      const track = clamp(progress * (photos.length - 1), 0, photos.length - 1);
+      const activeIndex = Math.round(track);
       canvas.setAttribute('aria-label', photos[activeIndex].alt);
       const targetX = track * 9.2;
       const blend = THREE.MathUtils.smoothstep(track - Math.floor(track), 0, 1);
@@ -155,9 +161,9 @@ if (!canvas || !stage || reducedMotion || !services.length) {
       const pointerX = isMobile ? 0 : pointer.x * 0.25;
       const pointerY = isMobile ? 0 : pointer.y * 0.1;
       camera.position.set(
-        targetX + (isMobile ? 0 : 1.35 + orbit * 0.38 + pointerX),
-        (isMobile ? 1.45 : 1.55) + orbit * (isMobile ? 0.14 : 0.3) + pointerY,
-        (isMobile ? 10.1 : 12.5) - orbit * 0.45
+        targetX + (isMobile ? orbit * 0.45 : 1.35 + orbit * 1.15 + pointerX * 1.8),
+        (isMobile ? 1.45 : 1.55) + orbit * (isMobile ? 0.55 : 1.0) + pointerY * 2.2,
+        (isMobile ? 10.1 : 12.5) - orbit * (isMobile ? 1.15 : 2.5)
       );
       camera.lookAt(targetX, isMobile ? 0.25 : 0.45, 0);
 
@@ -166,9 +172,13 @@ if (!canvas || !stage || reducedMotion || !services.length) {
         const opacity = isMobile ? (index === activeIndex ? 1 : 0) : clamp(1.18 - distance * 1.55, 0, 1);
         photo.imageMaterial.opacity = opacity;
         photo.backingMaterial.opacity = opacity * 0.8;
-        photo.group.position.y = (isMobile ? 2.25 : 0.12) + Math.sin(track * 1.5 + index) * 0.035;
-        photo.group.rotation.y = isMobile ? 0 : (index % 2 ? 1 : -1) * (0.055 + orbit * 0.035);
-        photo.group.scale.setScalar(1 + Math.max(0, 1 - distance) * 0.025);
+        photo.frameMaterial.opacity = opacity * 0.92;
+        photo.group.position.y = (isMobile ? 2.25 : 0.12) + Math.sin(track * 2.1 + index) * 0.1;
+        photo.group.position.z = -0.3 + Math.max(0, 1 - distance) * 1.5;
+        photo.group.rotation.x = isMobile ? Math.sin(track * Math.PI) * 0.055 : (index % 2 ? -1 : 1) * (0.035 + orbit * 0.12);
+        photo.group.rotation.y = isMobile ? Math.sin(track * Math.PI) * 0.1 : (index % 2 ? 1 : -1) * (0.14 + orbit * 0.2 + pointer.x * 0.035);
+        photo.group.rotation.z = (index % 2 ? 1 : -1) * (0.018 + orbit * 0.035);
+        photo.group.scale.setScalar(0.84 + Math.max(0, 1 - distance) * 0.24);
       });
 
       panels.forEach((panel, index) => {
@@ -187,6 +197,8 @@ if (!canvas || !stage || reducedMotion || !services.length) {
     function onPointerMove(event) {
       pointer.x = (event.clientX / window.innerWidth) * 2 - 1;
       pointer.y = 1 - (event.clientY / window.innerHeight) * 2;
+      root.style.setProperty('--hero-rotate-y', (pointer.x * 4).toFixed(2) + 'deg');
+      root.style.setProperty('--hero-rotate-x', (pointer.y * -2.5).toFixed(2) + 'deg');
     }
 
     measure();
