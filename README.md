@@ -27,3 +27,6 @@ Titres terminés par un tiret bas clignotant, liste numérotée des prestations 
 
 ## Visite 3D pilotée par le défilement (scrub)
 Chaque prestation est une scène 3D animée par le scroll : les pièces s'assemblent à l'arrivée, puis une action se déroule au fil du défilement (porte de la machine qui s'ouvre, repassage qui défroisse la chemise, vitre nettoyée par le spray, maison qui s'allume avec ses 5 étoiles, immeuble construit étage par étage). Les tarifs détaillés sont dans les cartes de la visite ; la section « Services » du bas a été supprimée pour éviter le doublon. Réglages : `.t3{height:900vh}` (durée de la visite), et le bloc `<script id="gl3d">` pour les scènes.
+
+## Charte 2026 : bleu roi · crème · fuchsia
+Couleurs principales en haut du bloc CSS « THÈME 2026 » (variables `--royal`, `--fu`, `--bg`). Pendant la visite 3D, le fond bascule en bleu roi avec une lueur fuchsia ; les objets 3D reprennent la même palette (constantes `GOLD`, `NAVY`, `BLUE` dans le script `gl3d`). `assets/og.jpg` est régénérée aux nouvelles couleurs.
