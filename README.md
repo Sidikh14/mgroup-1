@@ -30,3 +30,6 @@ Chaque prestation est une scène 3D animée par le scroll : les pièces s'assemb
 
 ## Charte 2026 : bleu roi · crème · fuchsia
 Couleurs principales en haut du bloc CSS « THÈME 2026 » (variables `--royal`, `--fu`, `--bg`). Pendant la visite 3D, le fond bascule en bleu roi avec une lueur fuchsia ; les objets 3D reprennent la même palette (constantes `GOLD`, `NAVY`, `BLUE` dans le script `gl3d`). `assets/og.jpg` est régénérée aux nouvelles couleurs.
+
+## Charte noir · beige · bordeaux
+Couleurs en haut du bloc CSS « CHARTE NOIR · BEIGE · BORDEAUX » (variables `--bg` beige, `--ink` noir, `--fu` bordeaux). La visite 3D passe sur un fond noir et bordeaux ; les objets sont modélisés dans le script `gl3d` (plinthe noire, métal champagne, verre fumé, éclairage de studio). `assets/og.jpg` est régénérée à ces couleurs.
